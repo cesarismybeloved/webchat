@@ -261,7 +261,7 @@ Ah, quase me esqueci...
 
 **Just Monika.**
 
-![meagain!!](.gitthub/assets/sep.jpg)
+![meagain!!](.github/assets/sep.jpg)
 
 ## 🇺🇸 English
 
