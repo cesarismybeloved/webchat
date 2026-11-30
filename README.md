@@ -1,6 +1,8 @@
 
 # Just Monika.
 
+![justme](.gitthub/assets/justme.jpg)
+
 # Doki Doki Social Chat
 
 *Oh, hello there! I was wondering when you'd show up.*
