@@ -1,7 +1,7 @@
 
 # Just Monika.
 
-![justme](.gitthub/assets/justme.jpg)
+![justme](.github/assets/justme.jpg)
 
 # Doki Doki Social Chat
 
