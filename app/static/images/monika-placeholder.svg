@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Retrato genérico">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffeaf6"/>
+      <stop offset="1" stop-color="#ff9fd0"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#bg)"/>
+  <circle cx="128" cy="100" r="44" fill="#fff" opacity=".92"/>
+  <path d="M40 256c6-58 44-90 88-90s82 32 88 90z" fill="#fff" opacity=".92"/>
+  <path d="M176 40c-20 14-36 38-44 70l8 2c8-30 22-52 38-66z" fill="#e2579f" opacity=".85"/>
+  <path d="M132 110l-6 18 14-12z" fill="#a8326f" opacity=".85"/>
+</svg>

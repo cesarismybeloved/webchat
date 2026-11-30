@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Ops · Monika{% endblock %}
+{% block body_class %}page-form{% endblock %}
+{% block body %}
+<main class="sheet-wrap">
+  <section class="sheet sheet-error">
+    <h1 class="sheet-title">{{ status }}</h1>
+    <p class="sheet-sub">{{ message }}</p>
+    <a class="btn" href="{{ url_for('auth.index') }}">Voltar ao início</a>
+  </section>
+</main>
+{% endblock %}

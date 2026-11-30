@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Monika{% endblock %}
+{% block body_class %}page-title{% endblock %}
+{% block body %}
+<main class="title-screen">
+  <section class="title-menu">
+    <h1 class="logo">Monika</h1>
+    <p class="tagline">Cartas para o clube de literatura</p>
+    <nav class="menu" aria-label="Menu principal">
+      <a class="menu-btn" href="{{ url_for('auth.register') }}">Criar conta</a>
+      <a class="menu-btn" href="{{ url_for('auth.login') }}">Entrar</a>
+    </nav>
+    <p class="fan-note">Projeto feito por fãs. Sem afiliação oficial com a Team Salvato ou com Doki Doki Literature Club.</p>
+  </section>
+  <img class="title-art" src="{{ url_for('static', filename='images/emblem.svg') }}" alt="Livro aberto com uma pena de escrever">
+</main>
+{% endblock %}

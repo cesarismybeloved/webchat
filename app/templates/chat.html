@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Monika{% endblock %}
+{% block body_class %}page-chat{% endblock %}
+{% block body %}
+<div class="chat-page">
+  <header class="chat-header">
+    <img class="portrait" src="{{ url_for('static', filename=avatar_path) }}" alt="Retrato da Monika">
+    <div class="chat-header-text">
+      <h1 class="nametag">Monika</h1>
+      <p class="chat-header-sub">Conversa privada com {{ g.user['username'] }}</p>
+    </div>
+    <p class="desk-note">Esta conversa fica entre você e o clube. A Monika lê com carinho.</p>
+    <form method="post" action="{{ url_for('auth.logout') }}" class="logout-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-ghost" type="submit">Sair</button>
+    </form>
+  </header>
+  {% include "_chat.html" %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+<script src="{{ url_for('static', filename='js/devtools.js') }}"></script>
+{% endblock %}

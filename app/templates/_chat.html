@@ -1,0 +1,34 @@
+<section class="chat" id="chat">
+  <div class="chat-log" id="chat-log" aria-live="polite"></div>
+  <p class="chat-error" id="chat-error" role="alert" hidden></p>
+  <div class="attach-tray" id="attach-tray" hidden>
+    <button class="attach-preview" id="attach-preview-btn" type="button" aria-label="Ver a imagem escolhida">
+      <img id="attach-preview" alt="">
+    </button>
+    <div class="attach-info">
+      <span class="attach-status" id="attach-status"></span>
+    </div>
+    <button class="btn btn-ghost attach-remove" id="attach-remove" type="button">Tirar</button>
+  </div>
+  <form class="chat-form" id="chat-form" autocomplete="off">
+    <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+    <button class="attach-btn" id="attach-btn" type="button" aria-label="Anexar imagem" title="Anexar imagem">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+        <path d="M8.5 12.5l6.6-6.6a3.2 3.2 0 1 1 4.5 4.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5"
+              fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <label class="sr-only" for="chat-input">Mensagem</label>
+    <textarea id="chat-input" rows="2" maxlength="{{ max_message_length }}" placeholder="Escreva sua mensagem..."></textarea>
+    <div class="chat-form-side">
+      <span class="char-count" id="char-count">0/{{ max_message_length }}</span>
+      <button class="btn" type="submit" id="send-btn">Enviar</button>
+    </div>
+  </form>
+</section>
+<dialog class="lightbox" id="lightbox" aria-label="Imagem ampliada">
+  <img id="lightbox-img" alt="">
+  <form method="dialog">
+    <button class="btn btn-ghost lightbox-close" value="close">Fechar</button>
+  </form>
+</dialog>

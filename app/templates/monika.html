@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Caixa de entrada · Monika{% endblock %}
+{% block body_class %}page-chat page-inbox{% endblock %}
+{% block body %}
+<div class="inbox-layout" id="inbox-layout">
+  <aside class="inbox" aria-label="Conversas">
+    <header class="inbox-header">
+      <img class="portrait portrait-small" src="{{ url_for('static', filename=avatar_path) }}" alt="Retrato da Monika">
+      <div class="chat-header-text">
+        <h1 class="nametag">Monika</h1>
+        <p class="chat-header-sub">Caixa de entrada</p>
+      </div>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-ghost" type="submit">Sair</button>
+      </form>
+    </header>
+    <label class="sr-only" for="inbox-search">Buscar usuário</label>
+    <input class="inbox-search" id="inbox-search" type="search" placeholder="Buscar usuário" autocomplete="off">
+    <ul class="conv-list" id="conv-list"></ul>
+  </aside>
+
+  <div class="conversation" id="conversation">
+    <div class="conversation-empty" id="conversation-empty">
+      <img src="{{ url_for('static', filename='images/emblem.svg') }}" alt="">
+      <p>Escolha uma conversa para ler e responder.</p>
+      <p class="kbd-hint">Use as setas para navegar, Enter para abrir e Esc para voltar.</p>
+    </div>
+    <div class="conversation-open" id="conversation-open" hidden>
+      <header class="chat-header">
+        <button class="btn btn-ghost back-btn" id="back-btn" type="button">Voltar</button>
+        <div class="chat-header-text">
+          <h2 class="nametag" id="peer-name"></h2>
+          <p class="chat-header-sub">Conversa individual</p>
+        </div>
+      </header>
+      {% include "_chat.html" %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/monika.js') }}"></script>
+<script src="{{ url_for('static', filename='js/devtools.js') }}"></script>
+{% endblock %}

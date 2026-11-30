@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Criar conta · Monika{% endblock %}
+{% block body_class %}page-form{% endblock %}
+{% block body %}
+<main class="sheet-wrap">
+  <form class="sheet" id="register-form" method="post" action="{{ url_for('auth.register') }}" novalidate
+        data-start="{{ start_step or 'form' }}">
+    <a class="back-link" href="{{ url_for('auth.index') }}">&larr; Início</a>
+    <h1 class="sheet-title">Ficha de inscrição</h1>
+    <p class="sheet-sub">Escolha um nome e uma senha para começar a conversar.</p>
+
+    <ul class="form-errors" id="form-errors" role="alert"{% if not errors %} hidden{% endif %}>
+      {% for e in errors or [] %}<li>{{ e }}</li>{% endfor %}
+    </ul>
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="step step-form" id="step-form">
+      <label class="field">
+        <span>Nome de usuário</span>
+        <input type="text" id="username" name="username" value="{{ username or '' }}" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+      </label>
+      <label class="field">
+        <span>Senha</span>
+        <input type="password" id="password" name="password" maxlength="128" autocomplete="new-password" required>
+      </label>
+      <ul class="rules" aria-label="Requisitos da senha">
+        <li id="rule-length">Pelo menos 6 caracteres</li>
+        <li id="rule-special">Pelo menos um caractere especial (! @ # $ ?)</li>
+      </ul>
+      <button class="btn continue-btn" type="button" id="continue-btn">Continuar</button>
+    </div>
+
+    <div class="step step-terms" id="step-terms">
+      <div class="terms-scroll" tabindex="0" aria-label="Texto dos termos e condições">
+        {% include "_terms_body.html" %}
+      </div>
+      <label class="check">
+        <input type="checkbox" name="accept_terms" id="accept-terms" value="on">
+        <span>Li os termos e concordo com eles.</span>
+      </label>
+      <div class="terms-actions">
+        <button class="btn btn-ghost" type="button" id="back-btn">Voltar</button>
+        <button class="btn btn-accept" type="submit" id="accept-btn">Entregar minha alma ao Clube ♡</button>
+      </div>
+    </div>
+
+    <p class="sheet-foot">Já tem conta? <a href="{{ url_for('auth.login') }}">Entrar</a></p>
+  </form>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/register.js') }}"></script>{% endblock %}

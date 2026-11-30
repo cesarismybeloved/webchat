@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400">
+  <defs>
+    <linearGradient id="pageL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#ffe4f3"/>
+    </linearGradient>
+    <linearGradient id="pageR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#ffe4f3"/>
+    </linearGradient>
+    <linearGradient id="quill" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2579f"/>
+      <stop offset="1" stop-color="#ffbfe3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- pétalas soltas -->
+  <g fill="#ffbfe3" opacity=".8">
+    <ellipse cx="70" cy="90" rx="12" ry="7" transform="rotate(-30 70 90)"/>
+    <ellipse cx="400" cy="70" rx="10" ry="6" transform="rotate(25 400 70)"/>
+    <ellipse cx="430" cy="210" rx="9" ry="5" transform="rotate(-50 430 210)"/>
+    <ellipse cx="45" cy="240" rx="9" ry="5" transform="rotate(40 45 240)"/>
+    <ellipse cx="120" cy="40" rx="7" ry="4" transform="rotate(10 120 40)"/>
+  </g>
+
+  <!-- sombra e capa -->
+  <ellipse cx="240" cy="352" rx="180" ry="18" fill="#e2579f" opacity=".18"/>
+  <path d="M50 150c60-24 130-22 190 14v168c-60-34-130-36-190-12z" fill="#e2579f"/>
+  <path d="M430 150c-60-24-130-22-190 14v168c60-34 130-36 190-12z" fill="#c9407f"/>
+
+  <!-- páginas -->
+  <path d="M62 140c58-22 124-20 178 12v166c-54-30-120-32-178-10z" fill="url(#pageL)" stroke="#ffa6d5" stroke-width="3"/>
+  <path d="M418 140c-58-22-124-20-178 12v166c54-30 120-32 178-10z" fill="url(#pageR)" stroke="#ffa6d5" stroke-width="3"/>
+  <path d="M240 152v166" stroke="#ffa6d5" stroke-width="4"/>
+
+  <!-- linhas de texto -->
+  <g stroke="#ffbfe3" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M92 178c34-10 74-8 118 10"/>
+    <path d="M92 208c34-10 74-8 118 10"/>
+    <path d="M92 238c34-10 74-8 118 10"/>
+    <path d="M92 268c24-6 52-6 84 4"/>
+    <path d="M270 188c44-18 84-20 118-10"/>
+    <path d="M270 218c44-18 84-20 118-10"/>
+    <path d="M270 248c44-18 84-20 118-10"/>
+  </g>
+
+  <!-- pena -->
+  <path d="M330 40c-50 18-96 70-122 136l12 6c30-62 70-108 118-136z" fill="url(#quill)"/>
+  <path d="M330 40c-6 40-24 84-52 124" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+  <path d="M208 176l-26 36 40-18z" fill="#a8326f"/>
+</svg>

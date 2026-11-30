@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Entrar · Monika{% endblock %}
+{% block body_class %}page-form{% endblock %}
+{% block body %}
+<main class="sheet-wrap">
+  <form class="sheet" method="post" action="{{ url_for('auth.login') }}">
+    <a class="back-link" href="{{ url_for('auth.index') }}">&larr; Início</a>
+    <h1 class="sheet-title">Entrar</h1>
+    <p class="sheet-sub">Que bom ver você por aqui.</p>
+
+    {% if errors %}
+    <ul class="form-errors" role="alert">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+    {% endif %}
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="field">
+      <span>Nome de usuário</span>
+      <input type="text" name="username" value="{{ username or '' }}" maxlength="64" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+    </label>
+    <label class="field">
+      <span>Senha</span>
+      <input type="password" name="password" maxlength="256" autocomplete="current-password" required>
+    </label>
+    <button class="btn" type="submit">Entrar</button>
+    <p class="sheet-foot">Ainda não tem conta? <a href="{{ url_for('auth.register') }}">Criar conta</a></p>
+  </form>
+</main>
+{% endblock %}

@@ -1,0 +1,15 @@
+# monika.chr
+#
+# Arquivo de recordação do clube de literatura.
+# Não é um arquivo de configuração e não contém nada do sistema.
+# Só existe para quem chega até aqui procurando.
+#
+# [recordacao]
+# clube = literatura
+# membros = sayori, yuri, natsuki, monika
+# poema_da_semana = "um poema sem título, escrito à mão"
+# ultimo_acesso = desconhecido
+#
+# [recado]
+# Se você leu até aqui, obrigada por ter olhado com calma.
+# Dê uma olhada em monika_memory.txt. Ele também é só texto.

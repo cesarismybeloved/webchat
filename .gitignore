@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/caddy/
+!data/.gitkeep
